@@ -28,11 +28,12 @@ export default function Slider({ mainAnime }: { mainAnime: any[] }) {
   if (!mainAnime || mainAnime.length === 0) return null;
 
   return (
-    <section className="w-full max-w-[860px] mx-auto">
+    <section className=" relative w-full bg-transparent max-w-[860px] mx-auto shadow-2xl overflow-hidden transform-gpu shadow-red-800/50 md:shadow-red-800/80 rounded-3xl">
       <Swiper
         modules={[Navigation, Pagination, Autoplay]}
         spaceBetween={30}
         slidesPerView={1}
+        speed={800}
         loop={true}
         pagination={{ clickable: true }}
         autoplay={{
@@ -53,6 +54,7 @@ export default function Slider({ mainAnime }: { mainAnime: any[] }) {
                     src={anime?.images?.jpg?.large_image_url || anime?.images?.jpg?.image_url} 
                     priority={idx === 0} 
                     alt={anime?.title} 
+                    sizes="(max-width: 768px) 100vw, 860px"
                     className="w-full h-full object-cover md:opacity-30 -z-10 transition-transform duration-500 group-hover:scale-105"
                   />
                  
@@ -89,6 +91,7 @@ export default function Slider({ mainAnime }: { mainAnime: any[] }) {
                     fill 
                     src={anime?.images?.jpg?.image_url} 
                     alt={anime?.title} 
+                    sizes="260px"
                     className="object-cover object-top" 
                   />
                 </div>

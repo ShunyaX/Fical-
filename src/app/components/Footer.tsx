@@ -5,7 +5,7 @@ import Image from "next/image";
 export default function Footer () {
   return (
     
-    <footer className="bg-[#1a1a1a] text-gray-300 py-8 border-t mt-10 border-gray-800">
+    <footer className="bg-transparent+ text-gray-300 py-8 border-t mt-10 border-gray-800">
       
       
       <div className="container mx-auto px-4 flex flex-col md:flex-row justify-between items-center gap-6">

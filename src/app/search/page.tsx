@@ -10,7 +10,7 @@ export default function Search() {
   const searchParams = useSearchParams();
   const query = searchParams.get('q') || '';
 
-  const [input, setInput] = useState('');
+  const [input, setInput] = useState(query);
   const [results, setResults] = useState<any[]>([]);
   const [acttag, setActTag] = useState<string>('All');
 
@@ -49,29 +49,69 @@ export default function Search() {
   }, [query, acttag]);
 
   return (
-    <div className="min-h-screen py-5">
+    <div className="min-h-screen ">
       <div className="pt-12 md:px-40 px-8">
-        <input
-          type="text"
-          value={input}
-          onChange={(e) => setInput(e.target.value) }
-          onKeyDown={handleKeyPress}
-          placeholder="Search..."
-          className="bg-zinc-600 text-white p-4 rounded-xl w-full outline-none text-lg font-pop"
-        />
-      </div>
+  <div className="relative">
 
-      <div className="flex gap-2 mt-2 justify-center">
-        {['All', 'Anime', 'Manga'].map((tag) => (
-          <button key={tag} onClick={() => setActTag(tag)} className={` rounded-2xl p-3 shadow-2xl text-white text-nunito transition-all duration-300 ${tag === acttag ? "bg-red-800" : "bg-slate-600"}`}>
-            {tag}
-          </button>
-        ))}
-      </div>
+    <input
+      type="text"
+      value={input}
+      onChange={(e) => setInput(e.target.value)}
+      onKeyDown={handleKeyPress}
+      placeholder="Search anime..."
+      className="
+      w-full
+      bg-transparent
+      border border-white/30
+      backdrop-blur-3xl
+      shadow-2xl
+      focus:bg-white/5
+      transition
+      text-zinc-200
+      placeholder:text-white/40
+      p-4 pr-16
+      rounded-full
+      outline-none
+      text-base font-pop
+      "
+    />
 
-      <h1 className="font-pop font-semibold mt-32 text-white text-center">{query && `${acttag} Results for "${query}"`}
-        
-      </h1>
+    <button
+      onClick={handleSearch}
+      className="
+      absolute right-2 top-1/2 -translate-y-1/2
+      p-3 rounded-full
+      bg-red-600 backdrop-blur-md
+      border border-white/20
+      hover:bg-red-700
+      transition
+      "
+    >
+      <img
+        src="/search.png"
+        alt="Search"
+        className="w-5 h-5 object-contain"
+      />
+    </button>
+
+  </div>
+</div>
+
+      {query && (
+        <div className="flex gap-2 mt-2 justify-center">
+          {['All', 'Anime', 'Manga'].map((tag) => (
+            <button key={tag} onClick={() => setActTag(tag)} className={`text-base rounded-2xl p-2 shadow-2xl text-white text-nunito transition-all duration-300 ${tag === acttag ? "bg-red-800" : "bg-transparent border border-white/50 hover:bg-white/5"}`}>
+              {tag}
+            </button>
+          ))}
+        </div>
+      )}
+
+      {query && (
+        <h1 className="font-pop font-semibold mt-32 text-white text-center">
+          {`${acttag} Results for "${query}"`}
+        </h1>
+      )}
 
       <div className="mt-10 grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5  gap-4 place-items-center px-4">
         {results.map((anime,index) => (

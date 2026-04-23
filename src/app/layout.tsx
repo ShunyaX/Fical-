@@ -1,9 +1,8 @@
   import type { Metadata } from "next";
   import { Nunito,Karla,Poppins } from "next/font/google";
   import Nav from "./components/nav";
-  import "./globals.css";
+import "./globals.css";
 import SessionWrapper from "./SessionWrapper";
-import DisableConsole from "./DisableConsole";
 import { WatchlistProvider } from "./context/WatchlistContext";
 
   const nunito = Nunito({
@@ -36,11 +35,10 @@ import { WatchlistProvider } from "./context/WatchlistContext";
   }>) {
     return (
       <html lang="en" >
-        <body className={`${nunito.variable} ${karl.variable} ${pop.variable} bg-[#1D1616]`} >
+        <body className={`${nunito.variable} ${karl.variable} ${pop.variable} min-h-screen bg-gradient-to-b from-[#0f0a0a] via-[#1a1111] to-[#2a1717]`} >
           <SessionWrapper>
             <WatchlistProvider>
           <Nav/>
-          <DisableConsole />
            {children}
             </WatchlistProvider>
            </SessionWrapper>

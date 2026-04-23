@@ -9,6 +9,11 @@ const nextConfig = {
       },
       {
         protocol: "https",
+        hostname: "myanimelist.net",
+        pathname: "/**",
+      },
+      {
+        protocol: "https",
         hostname: "api.jikan.moe",
         pathname: "/v4/**",
       },
